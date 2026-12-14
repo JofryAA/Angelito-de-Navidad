@@ -369,7 +369,7 @@ service cloud.firestore {
       allow read: if isOwner() && revealed();
       allow delete: if isOwner();
       // 🔐 el autor llega cifrado para la caja fuerte (box); el servidor lo abre solo en la revelación
-      allow create: if isParticipant() && request.resource.data.keys().hasOnly(['box']) && request.resource.data.box is map && request.resource.data.box.keys().hasOnly(['e', 'iv', 'ct']) && request.resource.data.box.e is string && request.resource.data.box.iv is string && request.resource.data.box.ct is string && request.resource.data.box.ct.size() < 600
+      allow create: if isParticipant() && request.resource.data.keys().hasOnly(['box']) && request.resource.data.box is map && request.resource.data.box.keys().hasOnly(['e', 'iv', 'ct']) && request.resource.data.box.e is string && request.resource.data.box.iv is string && request.resource.data.box.ct is string && request.resource.data.box.ct.size() < 3000
         && existsAfter(/databases/$(database)/documents/questions/$(id))
         && !exists(/databases/$(database)/documents/questions/$(id));
     }
@@ -426,7 +426,7 @@ service cloud.firestore {
     match /suggestionAuthors/{id} {
       allow read: if isOwner();
       allow delete: if delSug();
-      allow create: if isParticipant() && request.resource.data.keys().hasOnly(['box']) && request.resource.data.box is map && request.resource.data.box.keys().hasOnly(['e', 'iv', 'ct']) && request.resource.data.box.e is string && request.resource.data.box.iv is string && request.resource.data.box.ct is string && request.resource.data.box.ct.size() < 600
+      allow create: if isParticipant() && request.resource.data.keys().hasOnly(['box']) && request.resource.data.box is map && request.resource.data.box.keys().hasOnly(['e', 'iv', 'ct']) && request.resource.data.box.e is string && request.resource.data.box.iv is string && request.resource.data.box.ct is string && request.resource.data.box.ct.size() < 3000
         && existsAfter(/databases/$(database)/documents/suggestions/$(id))
         && !exists(/databases/$(database)/documents/suggestions/$(id));
     }
